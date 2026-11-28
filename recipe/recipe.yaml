@@ -1,6 +1,6 @@
 context:
   name: ogre
-  version: "14.6.3"
+  version: "14.6.4"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   - url: https://github.com/OGRECave/ogre/archive/v${{ version }}.tar.gz
-    sha256: fd1d285eeeea1af97ef1b131b840a6ab1957ff792332a6c1a1bfdb4ea50a1d7f
+    sha256: 5041f85f2d85c09d51882bc4ee0d8c6cc607256c2f19c391e971853cb4fcc2a7
     patches:
       - if: win
         then: 0001-enable-pkg-config-for-Windows.patch

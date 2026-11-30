@@ -28,8 +28,14 @@ numpy:
 - '2'
 openexr:
 - '3.5'
+pin_run_as_build:
+  python:
+    min_pin: x.x
+    max_pin: x.x
 pugixml:
 - '1.15'
+python:
+- 3.11.* *_cpython
 sdl2:
 - '2'
 target_platform:

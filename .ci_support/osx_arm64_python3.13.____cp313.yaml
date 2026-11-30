@@ -23,17 +23,23 @@ cxx_compiler_version:
 freetype:
 - '2'
 macos_machine:
-- x86_64-apple-darwin13.4.0
+- arm64-apple-darwin20.0.0
 numpy:
 - '2'
 openexr:
 - '3.5'
+pin_run_as_build:
+  python:
+    min_pin: x.x
+    max_pin: x.x
 pugixml:
 - '1.15'
+python:
+- 3.13.* *_cp313
 sdl2:
 - '2'
 target_platform:
-- osx-64
+- osx-arm64
 zip_keys:
 - - c_compiler_version
   - cxx_compiler_version

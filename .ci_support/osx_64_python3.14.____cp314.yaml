@@ -7,7 +7,7 @@ bullet_cpp:
 c_compiler:
 - clang
 c_compiler_version:
-- '21'
+- '22'
 c_stdlib:
 - macosx_deployment_target
 c_stdlib_version:
@@ -19,21 +19,27 @@ channel_targets:
 cxx_compiler:
 - clangxx
 cxx_compiler_version:
-- '21'
+- '22'
 freetype:
 - '2'
 macos_machine:
-- arm64-apple-darwin20.0.0
+- x86_64-apple-darwin13.4.0
 numpy:
 - '2'
 openexr:
 - '3.5'
+pin_run_as_build:
+  python:
+    min_pin: x.x
+    max_pin: x.x
 pugixml:
 - '1.15'
+python:
+- 3.14.* *_cp314
 sdl2:
 - '2'
 target_platform:
-- osx-arm64
+- osx-64
 zip_keys:
 - - c_compiler_version
   - cxx_compiler_version

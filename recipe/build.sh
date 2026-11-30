@@ -7,6 +7,13 @@ if [[ "${target_platform}" == "osx-arm64" ]]; then
       OGRE_OSX_ARCH="-DCMAKE_OSX_ARCHITECTURES=arm64"
 fi
 
+if [[ "${target_platform}" == osx-* ]]; then
+      # LDFLAGS already adds an rpath to $PREFIX/lib; letting CMake add it
+      # again at install time makes install_name_tool error out with
+      # "would duplicate path" for the Python modules.
+      OGRE_OSX_RPATH="-DCMAKE_SKIP_INSTALL_RPATH=ON"
+fi
+
 cmake ${CMAKE_ARGS} .. \
       -G "Ninja" \
       -DCMAKE_BUILD_TYPE=Release \
@@ -27,6 +34,8 @@ cmake ${CMAKE_ARGS} .. \
       -DOGRE_THREAD_PROVIDER=1 \
       -DOGRE_BUILD_LIBS_AS_FRAMEWORKS=0 \
       -DOGRE_ENABLE_PRECOMPILED_HEADERS=0 \
-      $OGRE_OSX_ARCH
+      -DPYTHON_SITE_PACKAGES="${SP_DIR}/Ogre/" \
+      $OGRE_OSX_ARCH \
+      $OGRE_OSX_RPATH
 
 ninja install

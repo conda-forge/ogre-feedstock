@@ -1,6 +1,6 @@
 context:
   name: ogre
-  version: "14.6.3"
+  version: "14.6.4"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   - url: https://github.com/OGRECave/ogre/archive/v${{ version }}.tar.gz
-    sha256: fd1d285eeeea1af97ef1b131b840a6ab1957ff792332a6c1a1bfdb4ea50a1d7f
+    sha256: 5041f85f2d85c09d51882bc4ee0d8c6cc607256c2f19c391e971853cb4fcc2a7
     patches:
       - if: win
         then: 0001-enable-pkg-config-for-Windows.patch
@@ -18,6 +18,7 @@ source:
           - 0003-clang11-fix.patch
       - if: linux
         then: 0004-fix-glx.patch
+      - 0005-python-site-packages.patch
   - url: https://github.com/ocornut/imgui/archive/v1.73.tar.gz
     sha256: 4c7255f49d814a389c23d170ac4f25dfe9b84a392307b92abc77fa63114ce2b5
     target_directory: Components/Overlay/src/imgui/
@@ -32,7 +33,7 @@ requirements:
     - ${{ compiler('cxx') }}
     - cmake
     - ninja
-    - pkg-config
+    - pkgconf
   host:
     - if: unix
       then:
@@ -50,9 +51,9 @@ requirements:
     - freeimage
     - openexr
     - sdl2
+    - python
     - numpy
-    - if: unix and not aarch64 and not ppc64le or unix and not aarch64 and not ppc64le
-      then: swig 4.0.*
+    - swig >=4.3
     - if: unix and not aarch64 and not ppc64le and not arm64
       then: mono
     - bullet-cpp
@@ -69,6 +70,7 @@ requirements:
     - freeimage
     - openexr
     - sdl2
+    - python
     - lxml
     - ${{ pin_compatible('numpy') }}
   run_exports:
@@ -84,6 +86,8 @@ tests:
       files:
         - if: unix
           then: lib/pkgconfig/OGRE.pc
+  - script:
+      - python -c "import Ogre"
 
 about:
   license: MIT

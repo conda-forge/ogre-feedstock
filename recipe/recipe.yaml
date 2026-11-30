@@ -53,8 +53,7 @@ requirements:
     - sdl2
     - python
     - numpy
-    - if: unix
-      then: swig >=4.3
+    - swig >=4.3
     - if: unix and not aarch64 and not ppc64le and not arm64
       then: mono
     - bullet-cpp
@@ -87,11 +86,8 @@ tests:
       files:
         - if: unix
           then: lib/pkgconfig/OGRE.pc
-  # Python bindings are only built on unix (no swig in the Windows build)
-  - if: unix
-    then:
-      script:
-        - python -c "import Ogre"
+  - script:
+      - python -c "import Ogre"
 
 about:
   license: MIT

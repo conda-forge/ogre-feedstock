@@ -53,7 +53,7 @@ requirements:
     - sdl2
     - python
     - numpy
-    - if: unix and not aarch64 and not ppc64le or unix and not aarch64 and not ppc64le
+    - if: unix
       then: swig >=4.3
     - if: unix and not aarch64 and not ppc64le and not arm64
       then: mono
@@ -87,8 +87,8 @@ tests:
       files:
         - if: unix
           then: lib/pkgconfig/OGRE.pc
-  # Python bindings are only built where swig is available
-  - if: unix and not aarch64 and not ppc64le
+  # Python bindings are only built on unix (no swig in the Windows build)
+  - if: unix
     then:
       script:
         - python -c "import Ogre"

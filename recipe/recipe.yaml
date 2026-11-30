@@ -50,6 +50,7 @@ requirements:
     - freeimage
     - openexr
     - sdl2
+    - python
     - numpy
     - if: unix and not aarch64 and not ppc64le or unix and not aarch64 and not ppc64le
       then: swig >=4.3
@@ -69,6 +70,7 @@ requirements:
     - freeimage
     - openexr
     - sdl2
+    - python
     - lxml
     - ${{ pin_compatible('numpy') }}
   run_exports:

@@ -18,6 +18,7 @@ source:
           - 0003-clang11-fix.patch
       - if: linux
         then: 0004-fix-glx.patch
+      - 0005-python-site-packages.patch
   - url: https://github.com/ocornut/imgui/archive/v1.73.tar.gz
     sha256: 4c7255f49d814a389c23d170ac4f25dfe9b84a392307b92abc77fa63114ce2b5
     target_directory: Components/Overlay/src/imgui/
@@ -86,6 +87,11 @@ tests:
       files:
         - if: unix
           then: lib/pkgconfig/OGRE.pc
+  # Python bindings are only built where swig is available
+  - if: unix and not aarch64 and not ppc64le
+    then:
+      script:
+        - python -c "import Ogre"
 
 about:
   license: MIT

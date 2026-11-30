@@ -52,7 +52,7 @@ requirements:
     - sdl2
     - numpy
     - if: unix and not aarch64 and not ppc64le or unix and not aarch64 and not ppc64le
-      then: swig 4.0.*
+      then: swig >=4.3
     - if: unix and not aarch64 and not ppc64le and not arm64
       then: mono
     - bullet-cpp

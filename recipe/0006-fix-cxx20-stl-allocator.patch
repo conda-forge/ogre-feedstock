@@ -1,0 +1,19 @@
+Use const void* instead of std::allocator<void>::const_pointer
+
+std::allocator<void>::const_pointer was deprecated in C++17 and removed in
+C++20, so this public header does not compile in C++20 consumers. It was an
+alias for const void*, so nothing else changes.
+
+diff --git a/OgreMain/include/OgreMemorySTLAllocator.h b/OgreMain/include/OgreMemorySTLAllocator.h
+index cf12b49..ae02d52 100644
+--- a/OgreMain/include/OgreMemorySTLAllocator.h
++++ b/OgreMain/include/OgreMemorySTLAllocator.h
+@@ -123,7 +123,7 @@ namespace Ogre
+ 
+         /// memory allocation (elements, used by STL)
+         inline pointer allocate( size_type count,
+-            typename std::allocator<void>::const_pointer ptr = 0 )
++            const void* ptr = 0 )
+         {
+                         (void)ptr;
+             // convert request to bytes

@@ -16,9 +16,10 @@ source:
       - 0003-arm-platform.patch                   # [arm64]
       - 0004-fix-new-libcxx.patch
       - 0005-drop-std-binary-function.patch
+      - 0006-fix-cxx20-stl-allocator.patch
 
 build:
-  number: 10
+  number: 11
   run_exports:
     - {{ pin_subpackage('ogre', max_pin='x.x') }}
 

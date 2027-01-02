@@ -29,7 +29,7 @@ requirements:
     - {{ stdlib('c') }}
     - {{ compiler('cxx') }}
     - cmake 3.25
-    - pkg-config
+    - pkgconf
     - make            # [unix]
   host:
     - libgl-devel     # [linux]
@@ -44,7 +44,7 @@ requirements:
     - zziplib
     - freeimage
     - openexr
-    - sdl2 2.0.12
+    - sdl2
     - swig         # [unix and not aarch64 and not ppc64le]
     - mono         # [unix and not aarch64 and not ppc64le and not arm64]
   run:
